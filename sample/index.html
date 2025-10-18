@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zambia Weather - First Coordinates Map</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css" />
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-map-marked-alt"></i> Zambia Weather Station Locations</h1>
+            <p>Interactive map showing first coordinate from each of 47 data lines with 5-day precipitation forecast</p>
+        </header>
+        
+        <!-- Main content - divided into left and right -->
+        <div class="content">
+            <!-- Left side - map container -->
+            <div class="left-side">
+                <div id="map"></div>
+            </div>
+            
+            <!-- Right side - coordinate and weather info -->
+            <div class="right-side">
+                <h2><i class="fas fa-cloud-sun-rain"></i> Weather Stations & Forecast</h2>
+                <ul class="coordinate-list" id="coordinate-list">
+                    <!-- Coordinates and weather info will be populated by JavaScript -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // Initialize the map
+        var map = L.map('map').setView([-14.98, 28.62], 10);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Coordinates data embedded directly
+        const coordinatesData = [
+  [
+    -14.9824242,
+    28.6162858
+  ],
+  [
+    -14.9884608,
+    28.6374034
+  ],
+  [
+    -14.9863367,
+    28.6258333
+  ],
+  [
+    -14.9864867,
+    28.6344583
+  ],
+  [
+    -14.9884536,
+    28.6374146
+  ],
+  [
+    -14.98413,
+    28.633065
+  ],
+  [
+    -14.9823867,
+    28.6334006
+  ],
+  [
+    -14.7149597,
+    28.7485033
+  ],
+  [
+    -14.7100595,
+    28.7493319
+  ],
+  [
+    -14.9844961,
+    28.6201787
+  ],
+  [
+    -14.984225,
+    28.6154683
+  ],
+  [
+    -14.9812167,
+    28.61271
+  ],
+  [
+    -14.9823165,
+    28.6160033
+  ],
+  [
+    -14.9864901,
+    28.6344433
+  ],
+  [
+    -14.9863691,
+    28.625837
+  ],
+  [
+    -14.9844683,
+    28.62018
+  ],
+  [
+    -14.9761481,
+    28.6085264
+  ],
+  [
+    -14.972465,
+    28.6081733
+  ],
+  [
+    -14.9724783,
+    28.608183
+  ],
+  [
+    -14.9844017,
+    28.6089783
+  ],
+  [
+    -14.7176481,
+    28.5756707
+  ],
+  [
+    -14.69602,
+    28.5566932
+  ],
+  [
+    -14.707225,
+    28.5820649
+  ],
+  [
+    -14.6902212,
+    28.7101343
+  ],
+  [
+    -14.6714266,
+    28.7262118
+  ],
+  [
+    -14.7044733,
+    28.7570225
+  ],
+  [
+    -14.711165,
+    28.7478967
+  ],
+  [
+    -14.7052976,
+    28.747164
+  ],
+  [
+    -14.9779734,
+    28.6338879
+  ],
+  [
+    -14.968355,
+    28.65189
+  ],
+  [
+    -14.9787617,
+    28.64437
+  ],
+  [
+    -14.705447,
+    28.4399771
+  ],
+  [
+    -14.7086109,
+    28.4450493
+  ],
+  [
+    -14.7102068,
+    28.614775
+  ],
+  [
+    -14.7028536,
+    28.6100584
+  ],
+  [
+    -14.7063667,
+    28.6169267
+  ],
+  [
+    -14.7062263,
+    28.6142716
+  ],
+  [
+    -14.97943,
+    28.6464334
+  ],
+  [
+    -14.7020656,
+    28.4386371
+  ],
+  [
+    -14.7037478,
+    28.4396162
+  ],
+  [
+    -14.7187017,
+    28.742045
+  ],
+  [
+    -14.7111818,
+    28.7582985
+  ],
+  [
+    -14.7111231,
+    28.7586583
+  ],
+  [
+    -14.7077165,
+    28.7368833
+  ],
+  [
+    -14.7156753,
+    28.74043
+  ],
+  [
+    -14.7242721,
+    28.741586
+  ],
+  [
+    -15.0056817,
+    28.624175
+  ]
+];
+
+        // Array to hold markers
+        const markers = [];
+
+        // Add markers for all coordinates
+        coordinatesData.forEach((coord, index) => {
+            const marker = L.marker([coord[0], coord[1]]).addTo(map)
+                .bindPopup(`<b>Point ${index + 1}</b><br>Latitude: ${coord[0]}<br>Longitude: ${coord[1]}`);
+            
+            markers.push(marker);
+        });
+
+        // Populate the coordinate list with first 5 coordinates
+        const coordinateList = document.getElementById('coordinate-list');
+        
+        // Show loading state
+        coordinateList.innerHTML = '<div class="loading">Loading weather data...</div>';
+
+        // Function to fetch weather data for a coordinate
+        async function fetchWeatherData(lat, lon, index) {
+            const API_KEY = '26ca4d17ab7073188de43040d3cbaf93';
+            const url = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`;
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                // Process the forecast data for the next 5 days
+                const forecastHTML = processForecastData(data.list, index);
+                document.getElementById(`weather-${index}`).innerHTML = forecastHTML;
+            } catch (error) {
+                console.error('Error fetching weather data:', error);
+                document.getElementById(`weather-${index}`).innerHTML = 
+                    '<div class="error">Failed to load weather data</div>';
+            }
+        }
+
+        // Function to process forecast data and determine rain status
+        function processForecastData(forecastList, index) {
+            // Group forecast by day (take one forecast per day)
+            const dailyForecasts = [];
+            const datesProcessed = new Set();
+            
+            for (let i = 0; i < forecastList.length && dailyForecasts.length < 5; i++) {
+                const forecast = forecastList[i];
+                const date = new Date(forecast.dt * 1000);
+                const dateStr = date.toISOString().split('T')[0];
+                
+                // Only process one forecast per day
+                if (!datesProcessed.has(dateStr)) {
+                    datesProcessed.add(dateStr);
+                    dailyForecasts.push({
+                        date: date,
+                        dayName: date.toLocaleDateString('en-US', { weekday: 'short' }),
+                        rain: willItRain(forecast)
+                    });
+                }
+            }
+            
+            // Create HTML for forecast in horizontal layout
+            let forecastHTML = '<div class="forecast-row">';
+            dailyForecasts.forEach(forecast => {
+                const rainClass = forecast.rain ? 'rain-yes' : 'rain-no';
+                const rainText = forecast.rain ? 'Rain' : 'No Rain';
+                
+                forecastHTML += `
+                    <div class="forecast-day">
+                        <span class="day-name">${forecast.dayName}</span>
+                        <span class="rain-status ${rainClass}">${rainText}</span>
+                    </div>
+                `;
+            });
+            forecastHTML += '</div>';
+            
+            return forecastHTML;
+        }
+
+        // Function to check if it will rain based on weather data
+        function willItRain(weatherData) {
+            // Check if there's rain in the weather data
+            if (weatherData.rain && weatherData.rain['3h'] > 0) {
+                return true;
+            }
+            
+            // Check weather description for rain-related terms
+            const description = weatherData.weather[0].description.toLowerCase();
+            const rainTerms = ['rain', 'shower', 'drizzle', 'storm', 'thunder'];
+            return rainTerms.some(term => description.includes(term));
+        }
+
+        // Fetch weather data for all 47 coordinates (not just the first 5)
+        const firstFiveCoordinates = coordinatesData.slice(0, 47);
+        firstFiveCoordinates.forEach((coord, index) => {
+            fetchWeatherData(coord[0], coord[1], index);
+        });
+
+        // Create HTML for coordinate list (all 47 coordinates)
+        let coordinateHTML = '';
+        firstFiveCoordinates.forEach((coord, index) => {
+            coordinateHTML += `
+                <li class="coordinate-item">
+                    <div class="coordinate-header">
+                        <span class="point-number">Point ${index + 1}</span>
+                        <span class="coordinates">Lat: ${coord[0]}, Lon: ${coord[1]}</span>
+                    </div>
+                    <div class="weather-forecast" id="weather-${index}">
+                        <div class="loading">Checking weather...</div>
+                    </div>
+                </li>
+            `;
+        });
+        
+        coordinateList.innerHTML = coordinateHTML;
+
+        // Add a legend or info panel
+        var info = L.control({position: 'topright'});
+        info.onAdd = function (map) {
+            this._div = L.DomUtil.create('div', 'info');
+            this._div.innerHTML = '<h4><i class="fas fa-info-circle"></i> Map Information</h4><p><b>50+</b> Weather Stations</p><p><i class="fas fa-map-marker-alt"></i> Monitoring Points</p>';
+            return this._div;
+        };
+        info.addTo(map);
+    </script>
+</body>
+</html>

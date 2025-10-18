@@ -1,0 +1,371 @@
+/* Main layout */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+    color: #333;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header styling with modern transparency */
+.header {
+    background: rgba(44, 62, 80, 0.85);
+    color: white;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+    transform: rotate(30deg);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    position: relative;
+}
+
+.header p {
+    margin: 0.5rem 0 0 0;
+    opacity: 0.9;
+    font-size: 1.1rem;
+    position: relative;
+}
+
+/* Main content layout - divided into left and right */
+.content {
+    display: flex;
+    flex: 1;
+    gap: 25px;
+    padding: 25px;
+}
+
+/* Left side - map container (narrower) */
+.left-side {
+    flex: 1;
+    height: 85vh;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    position: relative;
+    background: white;
+}
+
+.left-side::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    pointer-events: none;
+    z-index: 10;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    border-radius: 16px;
+}
+
+/* Right side - coordinate and weather info (wider) */
+.right-side {
+    flex: 2;
+    height: 85vh;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    padding: 25px;
+    overflow-y: auto;
+    position: relative;
+}
+
+.right-side::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.right-side h2 {
+    color: #2c3e50;
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f4f8;
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+/* Coordinate list */
+.coordinate-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.coordinate-item {
+    padding: 20px;
+    border-bottom: 1px solid #f0f4f8;
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    background: #fafbff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.coordinate-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+}
+
+.coordinate-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.coordinate-header {
+    margin-bottom: 15px;
+}
+
+.point-number {
+    font-weight: 700;
+    color: #3498db;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.coordinates {
+    font-size: 0.95rem;
+    color: #7f8c8d;
+    display: block;
+    margin-bottom: 15px;
+    background: #f8f9fc;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+}
+
+/* Weather forecast */
+.weather-forecast {
+    margin-top: 10px;
+}
+
+.forecast-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.forecast-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    border-radius: 10px;
+    background: #f8f9fc;
+    min-width: 60px;
+    transition: all 0.2s ease;
+}
+
+.forecast-day:hover {
+    transform: scale(1.05);
+    background: #edf2f7;
+}
+
+.day-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #2c3e50;
+}
+
+.rain-status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Rain status colors - blue for rain, orange for no rain (sunny) */
+.rain-yes {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+}
+
+.rain-no {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+}
+
+/* Loading state */
+.loading {
+    text-align: center;
+    padding: 25px;
+    color: #7f8c8d;
+    font-size: 1.1rem;
+}
+
+.loading::after {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(52, 152, 219, 0.2);
+    border-top: 3px solid #3498db;
+    border-radius: 50%;
+    margin-left: 10px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Error state */
+.error {
+    color: #e74c3c;
+    text-align: center;
+    padding: 15px;
+    background: #fdf2f2;
+    border-radius: 8px;
+    border-left: 4px solid #e74c3c;
+}
+
+/* Info control on map */
+.info {
+    padding: 10px 15px;
+    font: 14px/16px Arial, Helvetica, sans-serif;
+    background: white;
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.info h4 {
+    margin: 0 0 8px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.info p {
+    margin: 5px 0;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.info b {
+    color: #3498db;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    .content {
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .header p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .content {
+        flex-direction: column;
+    }
+    
+    .left-side, .right-side {
+        height: auto;
+        min-height: 60vh;
+    }
+    
+    .left-side, .right-side {
+        flex: 1;
+    }
+    
+    .right-side {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 1rem;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .content {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .right-side {
+        padding: 20px;
+    }
+    
+    .coordinate-item {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .forecast-row {
+        gap: 8px;
+    }
+    
+    .forecast-day {
+        padding: 8px;
+        min-width: 50px;
+    }
+    
+    .day-name {
+        font-size: 0.8rem;
+    }
+    
+    .rain-status {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+}
